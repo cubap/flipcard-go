@@ -1,0 +1,8 @@
+{
+  "id": "pokemon-kanto-clues",
+  "name": "Pokemon Wiki Run: Kanto Clues",
+  "cardsFile": "cards.json",
+  "featuredImageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png",
+  "defaultShuffle": false,
+  "defaultSideMode": "featured"
+}

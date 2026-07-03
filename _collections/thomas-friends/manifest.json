@@ -1,0 +1,8 @@
+{
+  "id": "thomas-friends",
+  "name": "Thomas the Tank Engine Friends",
+  "cardsFile": "cards.json",
+  "featuredImageUrl": "https://dummyimage.com/900x500/244f8a/f5f9ff.png&text=Thomas+and+Friends",
+  "defaultShuffle": true,
+  "defaultSideMode": "hints"
+}

@@ -1,0 +1,8 @@
+{
+  "id": "pokemon-legendary-birds",
+  "name": "Pokemon Wiki Run: Legendary Birds",
+  "cardsFile": "cards.json",
+  "featuredImageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/145.png",
+  "defaultShuffle": false,
+  "defaultSideMode": "featured"
+}

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flash Card Flip Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="bg-glow bg-glow-a"></div>
+    <div class="bg-glow bg-glow-b"></div>
+
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Animated Study Decks</p>
+          <h1>Flash Card Flip Lab</h1>
+        </div>
+
+        <div class="controls">
+          <label>
+            Collection
+            <select id="collectionSelect" aria-label="Collection picker"></select>
+          </label>
+
+          <label class="toggle">
+            <input id="shuffleToggle" type="checkbox" />
+            Shuffle
+          </label>
+        </div>
+      </header>
+
+      <section class="start-panel" id="startPanel" aria-live="polite">
+        <h2>Choose a Collection</h2>
+        <p>Start from any available deck or resume your previous run.</p>
+        <div class="start-actions">
+          <button id="startSelectedBtn" class="btn btn-primary" type="button">Start Selected Collection</button>
+          <button id="resumeBtn" class="btn" type="button">Resume Last Session</button>
+        </div>
+      </section>
+
+      <section class="card-stage" id="playArea" aria-live="polite">
+        <div class="play-layout">
+          <article class="flip-card" id="flipCard" role="button" tabindex="0" aria-label="Flash card. Click to flip.">
+            <div class="flip-card-inner" id="flipCardInner">
+              <section class="face face-front" id="frontFace">
+                <p id="positionLabelFront" class="card-index-badge"></p>
+                <div class="card-back-art-wrap">
+                  <img id="cardBackImage" src="" alt="Card back image" loading="lazy" class="card-back-art" />
+                </div>
+              </section>
+
+              <section class="face face-back" id="backFace">
+                <p id="positionLabelBack" class="card-index-badge"></p>
+                <div id="backContent" class="back-content"></div>
+              </section>
+            </div>
+          </article>
+
+          <aside class="side-rail" id="sideRail">
+            <div class="clue-header">
+              <h2>Clue</h2>
+            </div>
+
+            <section id="cluePanel" class="clue-panel">
+              <div id="frontContent" class="front-content"></div>
+            </section>
+
+            <div class="hint-row">
+              <h2>Hints</h2>
+              <div class="mini-actions">
+                <button id="revealHintBtn" class="btn btn-soft" type="button">Reveal Hint (H)</button>
+              </div>
+            </div>
+
+            <section id="hintsPanel" class="hints-panel">
+              <ul id="hintList"></ul>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <footer class="actionbar">
+        <button id="prevBtn" class="btn" type="button">Prev (A)</button>
+        <button id="flipBtn" class="btn btn-primary" type="button">Flip (Space)</button>
+        <button id="nextBtn" class="btn" type="button">Next (D)</button>
+        <button id="resetHintsBtn" class="btn btn-soft" type="button">Reset Hints (R)</button>
+      </footer>
+
+      <aside class="hotkeys">
+        <p>Hotkeys: A Previous, D Next, Space Flip, H Reveal Hint, 1/2/3 Direct Hint, R Reset Hints, S Toggle Shuffle</p>
+      </aside>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,182 @@
+[
+  {
+    "front": {
+      "statLabel": "Pokedex",
+      "statValue": "#001",
+      "clueHtml": "Known as the <strong>Seed Pokemon</strong>, this starter carries a plant bulb from birth.",
+      "hints": [
+        "Dual type: <strong>Grass/Poison</strong>.",
+        "Its final form can Mega Evolve.",
+        "Strong against early Rock and Water routes in Kanto."
+      ]
+    },
+    "back": {
+      "answer": "Bulbasaur",
+      "profileHtml": "Bulbasaur is one of Professor Oak's starter Pokemon in Kanto. It evolves into Ivysaur and then Venusaur, balancing offense with status control.",
+      "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Bulbasaur_(Pokemon)",
+      "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png"
+    }
+  },
+  {
+    "front": {
+      "statLabel": "Pokedex",
+      "statValue": "#004",
+      "clueHtml": "This starter's tail flame reflects mood and health.",
+      "hints": [
+        "Pure <strong>Fire</strong> type in base form.",
+        "Final evolution has two Mega Evolutions.",
+        "Often chosen for aggressive early-game damage."
+      ]
+    },
+    "back": {
+      "answer": "Charmander",
+      "profileHtml": "Charmander evolves into Charmeleon and then Charizard. Its line is famous for speed, aerial power, and broad move coverage.",
+      "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Charmander_(Pokemon)",
+      "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/4.png"
+    }
+  },
+  {
+    "front": {
+      "statLabel": "Pokedex",
+      "statValue": "#007",
+      "clueHtml": "This tiny turtle starts battles with strong defensive potential.",
+      "hints": [
+        "Base type: <strong>Water</strong>.",
+        "Final evolution can use powerful shell-based attacks.",
+        "One of the original Kanto starters from Professor Oak."
+      ]
+    },
+    "back": {
+      "answer": "Squirtle",
+      "profileHtml": "Squirtle evolves into Wartortle and then Blastoise, known for sturdy defenses and heavy Water-type pressure.",
+      "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Squirtle_(Pokemon)",
+      "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/7.png"
+    }
+  },
+  {
+    "front": {
+      "statLabel": "Pokedex",
+      "statValue": "#025",
+      "clueHtml": "This Electric mascot stores power in cheek sacs and is tied to the anime's most iconic trainer.",
+      "hints": [
+        "Base type: <strong>Electric</strong>.",
+        "Its evolved form uses a Thunder Stone.",
+        "Signature move in many media: <em>Thunderbolt</em>."
+      ]
+    },
+    "back": {
+      "answer": "Pikachu",
+      "profileHtml": "Pikachu is a franchise icon and a flexible speed attacker. It evolves into Raichu and appears extensively across games, anime, and events.",
+      "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Pikachu_(Pokemon)",
+      "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png"
+    }
+  },
+  {
+    "front": {
+      "statLabel": "Pokedex",
+      "statValue": "#039",
+      "clueHtml": "This pink, round singer puts opponents to sleep before launching sound-based attacks.",
+      "hints": [
+        "Type: <strong>Normal</strong> in Red/Blue.",
+        "Evolves with a Moon Stone.",
+        "Known for the move <em>Sing</em>."
+      ]
+    },
+    "back": {
+      "answer": "Jigglypuff",
+      "profileHtml": "Jigglypuff is known for sleep-inducing songs and high HP for early-game battles. In Kanto runs, it can support teams with status and coverage moves.",
+      "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Jigglypuff_(Pokemon)",
+      "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/39.png"
+    }
+  },
+  {
+    "front": {
+      "statLabel": "Pokedex",
+      "statValue": "#052",
+      "clueHtml": "A coin on its forehead marks this mischievous cat that loves shiny objects.",
+      "hints": [
+        "Type: <strong>Normal</strong>.",
+        "Evolution is famous for high Speed.",
+        "Associated with <em>Pay Day</em> in many games."
+      ]
+    },
+    "back": {
+      "answer": "Meowth",
+      "profileHtml": "Meowth evolves into Persian and is iconic across games and anime. In early Kanto routes, it is known for speed and utility.",
+      "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Meowth_(Pokemon)",
+      "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/52.png"
+    }
+  },
+  {
+    "front": {
+      "statLabel": "Pokedex",
+      "statValue": "#058",
+      "clueHtml": "This loyal Fire canine is admired for bravery and fierce speed.",
+      "hints": [
+        "Type: <strong>Fire</strong>.",
+        "Evolves with a Fire Stone.",
+        "Its evolution is a classic Kanto powerhouse."
+      ]
+    },
+    "back": {
+      "answer": "Growlithe",
+      "profileHtml": "Growlithe evolves into Arcanine and brings strong physical options plus Intimidating presence in many battle formats.",
+      "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Growlithe_(Pokemon)",
+      "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/58.png"
+    }
+  },
+  {
+    "front": {
+      "statLabel": "Pokedex",
+      "statValue": "#092",
+      "clueHtml": "A floating ghost formed of gas, known for curses and status pressure.",
+      "hints": [
+        "Type combo: <strong>Ghost/Poison</strong>.",
+        "Final evolution in this line is a trade evolution in classic games.",
+        "Found in spooky towers and nighttime routes."
+      ]
+    },
+    "back": {
+      "answer": "Gastly",
+      "profileHtml": "Gastly evolves into Haunter and then Gengar, forming one of Kanto's most popular special-attack lines with tricky status tools.",
+      "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Gastly_(Pokemon)",
+      "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/92.png"
+    }
+  },
+  {
+    "front": {
+      "statLabel": "Pokedex",
+      "statValue": "#133",
+      "clueHtml": "A rare fox-like Pokemon known for unstable genes and branching evolutions.",
+      "hints": [
+        "Type: <strong>Normal</strong>.",
+        "Can evolve into Water, Electric, or Fire forms in Kanto.",
+        "Given as a gift in Celadon City in classic runs."
+      ]
+    },
+    "back": {
+      "answer": "Eevee",
+      "profileHtml": "Eevee is famous for flexible evolution paths and role variety, making it a strategic choice depending on your team's needs.",
+      "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Eevee_(Pokemon)",
+      "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png"
+    }
+  },
+  {
+    "front": {
+      "statLabel": "Pokedex",
+      "statValue": "#143",
+      "clueHtml": "This giant sleeper blocks roads until awakened by a special instrument.",
+      "hints": [
+        "Type: <strong>Normal</strong>.",
+        "Extremely high HP and strong physical presence.",
+        "In Kanto stories, it blocks key route progression."
+      ]
+    },
+    "back": {
+      "answer": "Snorlax",
+      "profileHtml": "Snorlax is a bulky Kanto icon with strong staying power and heavy-hitting attacks, often anchoring teams in long battles.",
+      "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Snorlax_(Pokemon)",
+      "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/143.png"
+    }
+  }
+]

@@ -1,0 +1,161 @@
+[
+  {
+    "front": {
+      "statLabel": "Legendary Profile",
+      "statValue": "Kanto Bird Trio",
+      "clueHtml": "This member governs freezing air currents and is associated with icy mountain habitats.",
+      "hints": [
+        "Type combo: <strong>Ice/Flying</strong>.",
+        "Its name starts with 'A'.",
+        "Seen at Seafoam Islands in Kanto adventures."
+      ]
+    },
+    "back": {
+      "answer": "Articuno",
+      "profileHtml": "Articuno is one of Kanto's Legendary birds, known for freezing attacks and high special resilience.",
+      "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Articuno_(Pokemon)",
+      "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/144.png"
+    }
+  },
+  {
+    "front": {
+      "statLabel": "Legendary Profile",
+      "statValue": "Kanto Bird Trio",
+      "clueHtml": "This member is tied to lightning storms and often appears in thunderclouds.",
+      "hints": [
+        "Type combo: <strong>Electric/Flying</strong>.",
+        "Its name starts with 'Z'.",
+        "Powerful against Water- and Flying-type threats."
+      ]
+    },
+    "back": {
+      "answer": "Zapdos",
+      "profileHtml": "Zapdos is the Electric member of the trio, known for pressure-based play and strong special attacks.",
+      "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Zapdos_(Pokemon)",
+      "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/145.png"
+    }
+  },
+  {
+    "front": {
+      "statLabel": "Legendary Profile",
+      "statValue": "Kanto Bird Trio",
+      "clueHtml": "This member is wrapped in flames and symbolizes rebirth in several Pokedex references.",
+      "hints": [
+        "Type combo: <strong>Fire/Flying</strong>.",
+        "Its name starts with 'M'.",
+        "Known for high Special Attack and pressure offense."
+      ]
+    },
+    "back": {
+      "answer": "Moltres",
+      "profileHtml": "Moltres is the Fire member of Kanto's legendary trio and is known for sweeping potential with fire-based attacks.",
+      "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Moltres_(Pokemon)",
+      "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/146.png"
+    }
+  },
+  {
+    "front": {
+      "statLabel": "Legendary Profile",
+      "statValue": "Kanto Apex",
+      "clueHtml": "This psychic clone was engineered from another mythical Pokemon and is often found in Cerulean Cave.",
+      "hints": [
+        "Type: <strong>Psychic</strong>.",
+        "Its base stats were among the highest in Generation I.",
+        "Name starts with 'Mewt'."
+      ]
+    },
+    "back": {
+      "answer": "Mewtwo",
+      "profileHtml": "Mewtwo is a central Kanto legendary with overwhelming special offense and speed, often serving as a final challenge encounter.",
+      "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Mewtwo_(Pokemon)",
+      "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/150.png"
+    }
+  },
+  {
+    "front": {
+      "statLabel": "Mythic Profile",
+      "statValue": "Kanto Secret",
+      "clueHtml": "A playful ancestor-like mythical tied to old event distributions and hidden lore around South America.",
+      "hints": [
+        "Type: <strong>Psychic</strong>.",
+        "Known for learning many Technical Machine moves.",
+        "Its name is only three letters long."
+      ]
+    },
+    "back": {
+      "answer": "Mew",
+      "profileHtml": "Mew is a mythical Kanto Pokemon famous for rarity, flexibility, and its deep ties to franchise mysteries and event history.",
+      "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Mew_(Pokemon)",
+      "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/151.png"
+    }
+  },
+  {
+    "front": {
+      "statLabel": "Bird Trio Quiz",
+      "statValue": "Element Match",
+      "clueHtml": "This abandoned Kanto facility is where Trainers commonly encounter the Electric bird.",
+      "hints": [
+        "It is filled with Electric-type Pokemon.",
+        "Located along Route 10.",
+        "Its name is simply two words."
+      ]
+    },
+    "back": {
+      "answer": "Power Plant",
+      "profileHtml": "The Kanto Power Plant is a key late-game location in Red/Blue and a well-known site for battling and catching Zapdos.",
+      "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Kanto_Power_Plant"
+    }
+  },
+  {
+    "front": {
+      "statLabel": "Bird Trio Quiz",
+      "statValue": "Element Match",
+      "clueHtml": "This chilly cave system in Kanto is strongly tied to the Ice bird encounter.",
+      "hints": [
+        "Located near Cinnabar routes.",
+        "Known for current-based puzzles in older games.",
+        "Its name includes a frozen foam reference."
+      ]
+    },
+    "back": {
+      "answer": "Seafoam Islands",
+      "profileHtml": "Seafoam Islands are classic Kanto caverns associated with Articuno, featuring navigation puzzles and Water-type habitats.",
+      "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Seafoam_Islands"
+    }
+  },
+  {
+    "front": {
+      "statLabel": "Bird Trio Quiz",
+      "statValue": "Element Match",
+      "clueHtml": "This item has the highest catch modifier in Generation I and is often saved for legendaries.",
+      "hints": [
+        "Received at Silph Co. in Kanto.",
+        "Its color scheme is iconic purple and white.",
+        "It is a top-tier Pokeball variant."
+      ]
+    },
+    "back": {
+      "answer": "Master Ball",
+      "profileHtml": "The Master Ball is the ultimate capture tool in Kanto and a common choice for securing Mewtwo or roaming threats in later generations.",
+      "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Master_Ball",
+      "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/master-ball.png"
+    }
+  },
+  {
+    "front": {
+      "statLabel": "Legendary Lore",
+      "statValue": "Creation Story",
+      "clueHtml": "This deep Kanto dungeon is famous as the final legendary challenge area in Red/Blue.",
+      "hints": [
+        "Access opens after becoming Champion.",
+        "Its strongest resident in Generation I is Mewtwo.",
+        "Its name starts with the city where the bridge challenge appears."
+      ]
+    },
+    "back": {
+      "answer": "Cerulean Cave",
+      "profileHtml": "Cerulean Cave serves as Kanto's post-game test area and is most famous for housing Mewtwo in classic Generation I titles.",
+      "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Cerulean_Cave"
+    }
+  }
+]

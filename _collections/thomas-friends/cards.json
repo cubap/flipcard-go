@@ -1,0 +1,362 @@
+[
+  {
+    "front": {
+      "statLabel": "Sodor Friend Clue",
+      "statValue": "Who Is This Character?",
+      "clueHtml": "A cheerful blue tank engine who loves helping friends and taking on new jobs.",
+      "hints": [
+        "Tank engine.",
+        "Number 1.",
+        "Often the lead character of the series."
+      ]
+    },
+    "back": {
+      "answer": "Thomas",
+      "profileHtml": "Thomas is the central character of the Railway Series and TV adaptations.",
+      "sourceUrl": "https://ttte.fandom.com/wiki/Thomas",
+      "imageUrl": "https://static.wikia.nocookie.net/ttte/images/2/2f/ThomasandtheCircusphotographicstill4.png/revision/latest?cb=20170218002438"
+    }
+  },
+  {
+    "front": {
+      "statLabel": "Sodor Friend Clue",
+      "statValue": "Who Is This Character?",
+      "clueHtml": "A wise, kind older engine often seen mentoring younger engines on Sodor.",
+      "hints": [
+        "Number 2.",
+        "Known for patience.",
+        "Blue tender engine."
+      ]
+    },
+    "back": {
+      "answer": "Edward",
+      "profileHtml": "Edward is frequently portrayed as the most dependable counselor among the engines.",
+      "sourceUrl": "https://ttte.fandom.com/wiki/Edward",
+      "imageUrl": "https://static.wikia.nocookie.net/ttte/images/0/05/Edward%2CTrevorandtheReallyUsefulParty7.PNG/revision/latest?cb=20181231192419"
+    }
+  },
+  {
+    "front": {
+      "statLabel": "Sodor Friend Clue",
+      "statValue": "Who Is This Character?",
+      "clueHtml": "A large green engine who values hard work and eventually overcomes earlier health issues.",
+      "hints": [
+        "Number 3.",
+        "Green tender engine.",
+        "One of the original main engines."
+      ]
+    },
+    "back": {
+      "answer": "Henry",
+      "profileHtml": "Henry's redesign storyline is one of the best-known arcs in classic Thomas episodes.",
+      "sourceUrl": "https://ttte.fandom.com/wiki/Henry",
+      "imageUrl": "https://static.wikia.nocookie.net/ttte/images/e/e5/MainHenryRWS4.png/revision/latest?cb=20230704202221"
+    }
+  },
+  {
+    "front": {
+      "statLabel": "Sodor Friend Clue",
+      "statValue": "Who Is This Character?",
+      "clueHtml": "A proud express engine who pulls major passenger trains and values speed.",
+      "hints": [
+        "Number 4.",
+        "Blue tender engine.",
+        "Pulls the Express."
+      ]
+    },
+    "back": {
+      "answer": "Gordon",
+      "profileHtml": "Gordon is often depicted as the strongest express engine on the North Western Railway.",
+      "sourceUrl": "https://ttte.fandom.com/wiki/Gordon",
+      "imageUrl": "https://static.wikia.nocookie.net/ttte/images/3/3e/ThomasGetsitRight89.png/revision/latest?cb=20211023012828"
+    }
+  },
+  {
+    "front": {
+      "statLabel": "Sodor Friend Clue",
+      "statValue": "Who Is This Character?",
+      "clueHtml": "A red engine who is stylish, confident, and often concerned with keeping clean.",
+      "hints": [
+        "Number 5.",
+        "Red tender engine.",
+        "Can be vain but brave."
+      ]
+    },
+    "back": {
+      "answer": "James",
+      "profileHtml": "James is known for balancing confidence with a dramatic personality in many episodes.",
+      "sourceUrl": "https://ttte.fandom.com/wiki/James",
+      "imageUrl": "https://static.wikia.nocookie.net/ttte/images/c/c8/PercyandtheSignal70.jpg/revision/latest?cb=20171122223633"
+    }
+  },
+  {
+    "front": {
+      "statLabel": "Sodor Friend Clue",
+      "statValue": "Who Is This Character?",
+      "clueHtml": "A small green engine with a friendly attitude and adventurous spirit.",
+      "hints": [
+        "Number 6.",
+        "Tank engine.",
+        "Close friend of Thomas."
+      ]
+    },
+    "back": {
+      "answer": "Percy",
+      "profileHtml": "Percy is often given mail and branch-line duties across Sodor.",
+      "sourceUrl": "https://ttte.fandom.com/wiki/Percy",
+      "imageUrl": "https://static.wikia.nocookie.net/ttte/images/d/df/Baa%21photographicstill11.png/revision/latest?cb=20260622224646"
+    }
+  },
+  {
+    "front": {
+      "statLabel": "Sodor Friend Clue",
+      "statValue": "Who Is This Character?",
+      "clueHtml": "A tram engine with sideplates and a practical, old-fashioned working style.",
+      "hints": [
+        "Number 7.",
+        "Brown tram engine.",
+        "Works with Henrietta."
+      ]
+    },
+    "back": {
+      "answer": "Toby",
+      "profileHtml": "Toby is based on a Great Eastern Railway tram engine design.",
+      "sourceUrl": "https://ttte.fandom.com/wiki/Toby",
+      "imageUrl": "https://static.wikia.nocookie.net/ttte/images/d/d3/ASurpriseforPercy95.png/revision/latest?cb=20161003183530"
+    }
+  },
+  {
+    "front": {
+      "statLabel": "Sodor Friend Clue",
+      "statValue": "Who Is This Character?",
+      "clueHtml": "A Great Western engine proud of proper work methods and railway tradition.",
+      "hints": [
+        "Number 8 in TV continuity.",
+        "Green pannier tank.",
+        "Calls everyone 'dear old chap'."
+      ]
+    },
+    "back": {
+      "answer": "Duck",
+      "profileHtml": "Duck's Great Western identity is a defining part of his character and dialogue.",
+      "sourceUrl": "https://ttte.fandom.com/wiki/Duck",
+      "imageUrl": "https://static.wikia.nocookie.net/ttte/images/0/0a/Donald%27sDuck82.png/revision/latest?cb=20181230061320"
+    }
+  },
+  {
+    "front": {
+      "statLabel": "Sodor Friend Clue",
+      "statValue": "Who Is This Character?",
+      "clueHtml": "One half of a Scottish twin pair, practical and loyal on goods work.",
+      "hints": [
+        "Scottish accent.",
+        "Twin brother also on Sodor.",
+        "Works closely with Douglas."
+      ]
+    },
+    "back": {
+      "answer": "Donald",
+      "profileHtml": "Donald and Douglas are among the most recognizable twin engines in the franchise.",
+      "sourceUrl": "https://ttte.fandom.com/wiki/Donald_and_Douglas",
+      "imageUrl": "https://static.wikia.nocookie.net/ttte/images/5/50/DonaldandDouglas.png/revision/latest?cb=20230408025905"
+    }
+  },
+  {
+    "front": {
+      "statLabel": "Sodor Friend Clue",
+      "statValue": "Who Is This Character?",
+      "clueHtml": "The other Scottish twin, often protective and deeply committed to friends.",
+      "hints": [
+        "Twin engine.",
+        "Sibling of Donald.",
+        "Known for strong loyalty."
+      ]
+    },
+    "back": {
+      "answer": "Douglas",
+      "profileHtml": "Douglas's rescue stories made him a fan-favorite supporting character.",
+      "sourceUrl": "https://ttte.fandom.com/wiki/Donald_and_Douglas",
+      "imageUrl": "https://static.wikia.nocookie.net/ttte/images/5/50/DonaldandDouglas.png/revision/latest?cb=20230408025905"
+    }
+  },
+  {
+    "front": {
+      "statLabel": "Sodor Friend Clue",
+      "statValue": "Who Is This Character?",
+      "clueHtml": "A determined engine rescued from scrap who later joins Sodor service.",
+      "hints": [
+        "Great Western engine.",
+        "Escaped being cut up.",
+        "Works with Toad brake van."
+      ]
+    },
+    "back": {
+      "answer": "Oliver",
+      "profileHtml": "Oliver's escape arc is one of the most memorable dramatic sequences in the series.",
+      "sourceUrl": "https://ttte.fandom.com/wiki/Oliver",
+      "imageUrl": "https://static.wikia.nocookie.net/ttte/images/b/b5/Oliver%27sFindphotographicstill11.png/revision/latest?cb=20170926162811"
+    }
+  },
+  {
+    "front": {
+      "statLabel": "Sodor Friend Clue",
+      "statValue": "Who Is This Character?",
+      "clueHtml": "A polished green engine known for confidence, leadership, and kindness.",
+      "hints": [
+        "Large tender engine.",
+        "Emerald green livery.",
+        "Often appears in later TV-era casts."
+      ]
+    },
+    "back": {
+      "answer": "Emily",
+      "profileHtml": "Emily became one of the flagship female engines in the TV series.",
+      "sourceUrl": "https://ttte.fandom.com/wiki/Emily",
+      "imageUrl": "https://static.wikia.nocookie.net/ttte/images/2/25/Emily%27sRubbish89.png/revision/latest?cb=20170225192633"
+    }
+  },
+  {
+    "front": {
+      "statLabel": "Sodor Friend Clue",
+      "statValue": "Who Is This Character?",
+      "clueHtml": "A diesel shunter who can be stubborn but grows into a dependable worker.",
+      "hints": [
+        "Diesel engine.",
+        "Works near quarries.",
+        "Learns teamwork over time."
+      ]
+    },
+    "back": {
+      "answer": "Mavis",
+      "profileHtml": "Mavis is one of the earliest recurring female diesel characters.",
+      "sourceUrl": "https://ttte.fandom.com/wiki/Mavis",
+      "imageUrl": "https://static.wikia.nocookie.net/ttte/images/a/a9/Salty%27sSecret82.png/revision/latest?cb=20170220163745"
+    }
+  },
+  {
+    "front": {
+      "statLabel": "Sodor Friend Clue",
+      "statValue": "Who Is This Character?",
+      "clueHtml": "A black diesel engine with a scheming streak and complex rivalries.",
+      "hints": [
+        "Diesel class character.",
+        "Often clashes with steam engines.",
+        "Name is also his role."
+      ]
+    },
+    "back": {
+      "answer": "Diesel",
+      "profileHtml": "Diesel has served as a recurring antagonist in multiple eras of Thomas stories.",
+      "sourceUrl": "https://ttte.fandom.com/wiki/Diesel",
+      "imageUrl": "https://static.wikia.nocookie.net/ttte/images/f/fd/FergusBreakstheRules106.png/revision/latest?cb=20210403160314"
+    }
+  },
+  {
+    "front": {
+      "statLabel": "Sodor Friend Clue",
+      "statValue": "Who Is This Character?",
+      "clueHtml": "A mischievous yellow tank engine who loves practical jokes.",
+      "hints": [
+        "One of two identical engines.",
+        "Works at the clay pits.",
+        "Often paired with Ben."
+      ]
+    },
+    "back": {
+      "answer": "Bill",
+      "profileHtml": "Bill and Ben are famous for twin comedy routines in classic episodes.",
+      "sourceUrl": "https://ttte.fandom.com/wiki/Bill_and_Ben",
+      "imageUrl": "https://static.wikia.nocookie.net/ttte/images/3/3c/TheDiseasel59.png/revision/latest?cb=20170216190738"
+    }
+  },
+  {
+    "front": {
+      "statLabel": "Sodor Friend Clue",
+      "statValue": "Who Is This Character?",
+      "clueHtml": "The second yellow twin known for cheeky humor and synchronized antics.",
+      "hints": [
+        "Twin engine.",
+        "Partners with Bill.",
+        "Yellow industrial style."
+      ]
+    },
+    "back": {
+      "answer": "Ben",
+      "profileHtml": "Ben complements Bill as part of one of Sodor's best-known twin duos.",
+      "sourceUrl": "https://ttte.fandom.com/wiki/Bill_and_Ben",
+      "imageUrl": "https://static.wikia.nocookie.net/ttte/images/3/3c/TheDiseasel59.png/revision/latest?cb=20170216190738"
+    }
+  },
+  {
+    "front": {
+      "statLabel": "Sodor Friend Clue",
+      "statValue": "Who Is This Character?",
+      "clueHtml": "A passenger coach that usually rides directly behind Thomas.",
+      "hints": [
+        "Coach, not engine.",
+        "Often paired with Clarabel.",
+        "Works with branch line services."
+      ]
+    },
+    "back": {
+      "answer": "Annie",
+      "profileHtml": "Annie is one of Thomas's two signature coaches across most series eras.",
+      "sourceUrl": "https://ttte.fandom.com/wiki/Annie_and_Clarabel",
+      "imageUrl": "https://static.wikia.nocookie.net/ttte/images/5/5d/Annie%26Clarabel%28disambiguation%29.jpg/revision/latest?cb=20250515064225"
+    }
+  },
+  {
+    "front": {
+      "statLabel": "Sodor Friend Clue",
+      "statValue": "Who Is This Character?",
+      "clueHtml": "A reliable coach often linked to Thomas and known for carrying passengers and guard space.",
+      "hints": [
+        "Coach character.",
+        "Partner of Annie.",
+        "Frequently seen in branch line scenes."
+      ]
+    },
+    "back": {
+      "answer": "Clarabel",
+      "profileHtml": "Clarabel's brake compartment role is regularly highlighted in story logistics.",
+      "sourceUrl": "https://ttte.fandom.com/wiki/Annie_and_Clarabel",
+      "imageUrl": "https://static.wikia.nocookie.net/ttte/images/5/5d/Annie%26Clarabel%28disambiguation%29.jpg/revision/latest?cb=20250515064225"
+    }
+  },
+  {
+    "front": {
+      "statLabel": "Sodor Friend Clue",
+      "statValue": "Who Is This Character?",
+      "clueHtml": "A friendly helicopter who assists with emergencies and aerial transport.",
+      "hints": [
+        "Not a rail vehicle.",
+        "White helicopter.",
+        "Helps in rescue scenes."
+      ]
+    },
+    "back": {
+      "answer": "Harold",
+      "profileHtml": "Harold broadened the series beyond rails by adding recurring air support stories.",
+      "sourceUrl": "https://ttte.fandom.com/wiki/Harold",
+      "imageUrl": "https://static.wikia.nocookie.net/ttte/images/3/3d/2003HeroShotsHarold.jpg/revision/latest?cb=20231113032940"
+    }
+  },
+  {
+    "front": {
+      "statLabel": "Sodor Friend Clue",
+      "statValue": "Who Is This Character?",
+      "clueHtml": "A sleek silver express engine associated with aristocratic service.",
+      "hints": [
+        "Silver streamlined design.",
+        "Often appears with the Duke and Duchess.",
+        "Rival energy with Gordon."
+      ]
+    },
+    "back": {
+      "answer": "Spencer",
+      "profileHtml": "Spencer's design is inspired by real streamlined express locomotives.",
+      "sourceUrl": "https://ttte.fandom.com/wiki/Spencer",
+      "imageUrl": "https://static.wikia.nocookie.net/ttte/images/2/23/MainSpencerCGI.png/revision/latest?cb=20200624062429"
+    }
+  }
+]
