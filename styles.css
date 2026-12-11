@@ -349,6 +349,38 @@ select option {
   line-height: 1.4;
 }
 
+.city-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin-top: 0.55rem;
+}
+
+.city-option {
+  border: 1px solid rgba(17, 22, 41, 0.2);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.76);
+  color: var(--ink);
+  padding: 0.55rem 0.65rem;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.city-option:hover:not(:disabled) {
+  border-color: var(--accent-2);
+  background: #fff;
+}
+
+.city-option:disabled {
+  cursor: default;
+}
+
+.choice-feedback {
+  min-height: 1.4em;
+  font-weight: 700;
+}
+
 .profile {
   display: grid;
   grid-template-columns: minmax(140px, 180px) 1fr;
@@ -377,6 +409,27 @@ select option {
 
 .back-content a {
   color: #0b61c3;
+}
+
+.fun-fact {
+  margin-top: 0.9rem;
+  padding: 0.7rem 0.85rem;
+  border-left: 4px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  background: rgba(255, 255, 255, 0.62);
+}
+
+.fun-fact .fun-fact-label {
+  margin-top: 0;
+  color: var(--ink-soft);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.fun-fact > p:not(.fun-fact-label) {
+  margin: 0.35rem 0;
 }
 
 .actionbar {

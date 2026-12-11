@@ -3,6 +3,9 @@ import { feature } from "topojson-client"
 import { geoMercator, geoPath } from "d3-geo"
 
 const statesTopology = JSON.parse(await fs.readFile(new URL("../node_modules/us-atlas/states-10m.json", import.meta.url), "utf8"))
+const stateAgricultureFacts = JSON.parse(
+  await fs.readFile(new URL("./us-state-agriculture-facts.json", import.meta.url), "utf8")
+)
 
 const starPath = (x, y, outerR = 5.8, innerR = 2.6) => {
   const points = []
@@ -21,6 +24,109 @@ const capitals = await capitalsResponse.json()
 
 const stateFeatures = feature(statesTopology, statesTopology.objects.states).features
 const featureByState = new Map(stateFeatures.map((stateFeature) => [stateFeature.properties.name, stateFeature]))
+
+const stateQuizMetadata = {
+  Alabama: { region: "South", cities: ["Birmingham", "Mobile", "Huntsville"] },
+  Alaska: { region: "West", cities: ["Anchorage", "Fairbanks", "Sitka"] },
+  Arizona: { region: "West", cities: ["Tucson", "Mesa", "Flagstaff"] },
+  Arkansas: { region: "South", cities: ["Fayetteville", "Fort Smith", "Jonesboro"] },
+  California: { region: "West", cities: ["Los Angeles", "San Diego", "San Francisco"] },
+  Colorado: { region: "West", cities: ["Colorado Springs", "Fort Collins", "Boulder"] },
+  Connecticut: { region: "Northeast", cities: ["Bridgeport", "New Haven", "Stamford"] },
+  Delaware: { region: "South", cities: ["Wilmington", "Newark", "Middletown"] },
+  Florida: { region: "South", cities: ["Jacksonville", "Miami", "Tampa"] },
+  Georgia: { region: "South", cities: ["Savannah", "Augusta", "Columbus"] },
+  Hawaii: { region: "West", cities: ["Hilo", "Kailua", "Pearl City"] },
+  Idaho: { region: "West", cities: ["Idaho Falls", "Coeur d'Alene", "Pocatello"] },
+  Illinois: { region: "Midwest", cities: ["Chicago", "Aurora", "Rockford"] },
+  Indiana: { region: "Midwest", cities: ["Fort Wayne", "Evansville", "South Bend"] },
+  Iowa: { region: "Midwest", cities: ["Cedar Rapids", "Davenport", "Sioux City"] },
+  Kansas: { region: "Midwest", cities: ["Wichita", "Overland Park", "Kansas City"] },
+  Kentucky: { region: "South", cities: ["Louisville", "Lexington", "Bowling Green"] },
+  Louisiana: { region: "South", cities: ["New Orleans", "Shreveport", "Lafayette"] },
+  Maine: { region: "Northeast", cities: ["Portland", "Bangor", "Lewiston"] },
+  Maryland: { region: "South", cities: ["Baltimore", "Frederick", "Rockville"] },
+  Massachusetts: { region: "Northeast", cities: ["Worcester", "Springfield", "Cambridge"] },
+  Michigan: { region: "Midwest", cities: ["Detroit", "Grand Rapids", "Ann Arbor"] },
+  Minnesota: { region: "Midwest", cities: ["Minneapolis", "Duluth", "Rochester"] },
+  Mississippi: { region: "South", cities: ["Gulfport", "Southaven", "Hattiesburg"] },
+  Missouri: { region: "Midwest", cities: ["Kansas City", "St. Louis", "Springfield"] },
+  Montana: { region: "West", cities: ["Billings", "Missoula", "Great Falls"] },
+  Nebraska: { region: "Midwest", cities: ["Omaha", "Bellevue", "Grand Island"] },
+  Nevada: { region: "West", cities: ["Las Vegas", "Henderson", "Reno"] },
+  "New Hampshire": { region: "Northeast", cities: ["Manchester", "Nashua", "Derry"] },
+  "New Jersey": { region: "Northeast", cities: ["Newark", "Jersey City", "Paterson"] },
+  "New Mexico": { region: "West", cities: ["Albuquerque", "Las Cruces", "Rio Rancho"] },
+  "New York": { region: "Northeast", cities: ["New York City", "Buffalo", "Rochester"] },
+  "North Carolina": { region: "South", cities: ["Charlotte", "Greensboro", "Durham"] },
+  "North Dakota": { region: "Midwest", cities: ["Fargo", "Grand Forks", "Minot"] },
+  Ohio: { region: "Midwest", cities: ["Cleveland", "Cincinnati", "Toledo"] },
+  Oklahoma: { region: "South", cities: ["Tulsa", "Norman", "Broken Arrow"] },
+  Oregon: { region: "West", cities: ["Portland", "Eugene", "Bend"] },
+  Pennsylvania: { region: "Northeast", cities: ["Philadelphia", "Pittsburgh", "Erie"] },
+  "Rhode Island": { region: "Northeast", cities: ["Warwick", "Cranston", "Newport"] },
+  "South Carolina": { region: "South", cities: ["Charleston", "Greenville", "Myrtle Beach"] },
+  "South Dakota": { region: "Midwest", cities: ["Sioux Falls", "Rapid City", "Aberdeen"] },
+  Tennessee: { region: "South", cities: ["Memphis", "Knoxville", "Chattanooga"] },
+  Texas: { region: "South", cities: ["Houston", "San Antonio", "Dallas"] },
+  Utah: { region: "West", cities: ["Provo", "West Valley City", "St. George"] },
+  Vermont: { region: "Northeast", cities: ["Burlington", "Rutland", "Bennington"] },
+  Virginia: { region: "South", cities: ["Virginia Beach", "Norfolk", "Alexandria"] },
+  Washington: { region: "West", cities: ["Seattle", "Spokane", "Tacoma"] },
+  "West Virginia": { region: "South", cities: ["Huntington", "Morgantown", "Parkersburg"] },
+  Wisconsin: { region: "Midwest", cities: ["Milwaukee", "Green Bay", "Kenosha"] },
+  Wyoming: { region: "West", cities: ["Casper", "Laramie", "Gillette"] }
+}
+
+function cityChoicesFor(stateName, capital) {
+  const choices = [capital, ...stateQuizMetadata[stateName].cities]
+  let seed = [...stateName].reduce((value, character) => value + character.charCodeAt(0), 0)
+
+  for (let i = choices.length - 1; i > 0; i -= 1) {
+    seed = (seed * 9301 + 49297) % 233280
+    const j = Math.floor((seed / 233280) * (i + 1))
+    ;[choices[i], choices[j]] = [choices[j], choices[i]]
+  }
+
+  return choices
+}
+
+function formatDollars(millions) {
+  return millions >= 1000
+    ? `$${(millions / 1000).toFixed(1)} billion`
+    : `$${millions.toFixed(1)} million`
+}
+
+function funFactsFor(stateName) {
+  const facts = stateAgricultureFacts[stateName]
+  if (!facts || facts.cashReceipts?.length !== 2 || facts.exports?.length !== 2) {
+    throw new Error(`Missing agriculture facts for ${stateName}`)
+  }
+
+  const [topCommodity, secondCommodity] = facts.cashReceipts
+  const [exportCommodity, exportValue] = facts.exports
+  const secondCommodityComparison =
+    topCommodity[1] / secondCommodity[1] < 1.1
+      ? "nearly matched"
+      : `were about ${(topCommodity[1] / secondCommodity[1]).toFixed(1)} times`
+
+  return [
+    {
+      text: `In 2025, ${stateName}'s biggest individual farm-sales category was ${topCommodity[0]}, at about ${formatDollars(topCommodity[1])}.`,
+      sourceUrl:
+        "https://www.ers.usda.gov/data-products/farm-income-and-wealth-statistics/data-files-us-and-state-level-farm-income-and-wealth-statistics"
+    },
+    {
+      text: `In 2025, farm sales from ${topCommodity[0]} in ${stateName} ${secondCommodityComparison} sales from ${secondCommodity[0]} (${formatDollars(secondCommodity[1])}).`,
+      sourceUrl:
+        "https://www.ers.usda.gov/data-products/farm-income-and-wealth-statistics/data-files-us-and-state-level-farm-income-and-wealth-statistics"
+    },
+    {
+      text: `USDA estimated ${stateName}'s 2025 exports of ${exportCommodity} at about ${formatDollars(exportValue)}.`,
+      sourceUrl: "https://www.ers.usda.gov/data-products/state-agricultural-trade-data"
+    }
+  ]
+}
 
 function normalizeAlaskaFeature(stateFeature) {
   if (stateFeature?.properties?.name !== "Alaska") {
@@ -55,6 +161,10 @@ function normalizeAlaskaFeature(stateFeature) {
 
 const usCapitolCards = capitals.map((entry) => {
   const stateName = entry.state
+  const stateMetadata = stateQuizMetadata[stateName]
+  if (!stateMetadata) {
+    throw new Error(`Missing quiz metadata for ${stateName}`)
+  }
   const stateFeature = normalizeAlaskaFeature(featureByState.get(stateName))
 
   const projection = geoMercator().fitExtent(
@@ -80,15 +190,21 @@ const usCapitolCards = capitals.map((entry) => {
       statLabel: "US State Capital",
       statValue: "Map + Star",
       clueHtml: clueSvg,
+      region: stateMetadata.region,
       hints: [
+        {
+          type: "multiple-choice",
+          prompt: "Which city is this state's capital?",
+          options: cityChoicesFor(stateName, entry.city)
+        },
         `State: <strong>${stateName}</strong>.`,
-        `Capital starts with <strong>${entry.city[0]}</strong>.`,
         `Approximate location: <strong>${latLabel}, ${lonLabel}</strong>.`
       ]
     },
     back: {
       answer: entry.city,
-      profileHtml: `${entry.city} is the capital of ${stateName}. Fun fact: its approximate coordinates are ${latLabel}, ${lonLabel}.`,
+      profileHtml: `${entry.city} is the capital of ${stateName}.`,
+      funFacts: funFactsFor(stateName),
       sourceUrl: "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States"
     }
   }
@@ -98,6 +214,10 @@ await fs.writeFile(
   new URL("../_collections/us-capitols/cards.json", import.meta.url),
   `${JSON.stringify(usCapitolCards, null, 2)}\n`
 )
+
+if (process.argv.includes("--states-only")) {
+  process.exit(0)
+}
 
 const thomasCharacters = [
   {
