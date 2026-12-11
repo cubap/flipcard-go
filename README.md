@@ -7,6 +7,8 @@ Simple animated flash cards that support reusable collections of HTML-capable co
 - Collection swapping from a dropdown
 - Startup chooser lets users start selected collection or resume last session
 - Shuffle mode or in-order mode
+- US state-capital quiz with four city choices and region filtering
+- State cards rotate through three source-linked agriculture facts when flipped
 - Face-down card front shows a placeholder/featured image
 - Flipping reveals the answer profile on the back
 - Desktop side rail keeps clue and hints persistently visible while you flip
@@ -27,6 +29,8 @@ Includes two starter collections based on Pokemon wiki profile pages:
 - Legendary birds (`Articuno`, `Zapdos`, `Moltres`)
 
 Profile links are from Bulbapedia. Images use public official artwork URLs.
+
+The state-capital deck covers all 50 states. Its region filter uses the four US Census regions: Northeast, Midwest, South, and West. Its rotating facts use USDA ERS 2025 farm cash-receipt and agricultural export estimates.
 
 ## Collection Layout
 

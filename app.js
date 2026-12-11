@@ -1,6 +1,8 @@
 import { loadCollectionById, loadCollectionCatalog } from "./_collections/index.js"
 
 const collectionSelect = document.getElementById("collectionSelect")
+const regionFilterLabel = document.getElementById("regionFilterLabel")
+const regionSelect = document.getElementById("regionSelect")
 const shuffleToggle = document.getElementById("shuffleToggle")
 const startPanel = document.getElementById("startPanel")
 const startSelectedBtn = document.getElementById("startSelectedBtn")
@@ -36,7 +38,11 @@ const state = {
   revealedHints: 0,
   isFlipped: false,
   isAnimating: false,
-  hasStarted: false
+  hasStarted: false,
+  region: "all",
+  cityChoiceCorrect: false,
+  cityChoiceFeedback: "",
+  currentFunFact: null
 }
 
 function escapeHtml(text) {
@@ -58,6 +64,15 @@ function createCollectionOptions() {
   }
 }
 
+function updateRegionFilterVisibility(collectionId = collectionSelect.value) {
+  const isStateQuiz = collectionId === "us-capitols"
+  regionFilterLabel.classList.toggle("is-hidden", !isStateQuiz)
+  regionSelect.disabled = !isStateQuiz
+  if (!isStateQuiz) {
+    regionSelect.value = "all"
+  }
+}
+
 function saveProgress() {
   if (!state.activeCollection) {
     return
@@ -67,6 +82,7 @@ function saveProgress() {
     STORAGE_KEY,
     JSON.stringify({
       collectionId: state.collectionId,
+      region: state.region,
       shuffle: shuffleToggle.checked,
       index: state.index,
       revealedHints: state.revealedHints,
@@ -121,10 +137,19 @@ async function setCollection(collectionId, options = {}) {
 
   state.collectionId = collection.id
   state.activeCollection = collection
-  state.orderedCards = [...collection.cards]
-  state.cards = [...collection.cards]
+  updateRegionFilterVisibility(collection.id)
 
   const resume = options.resume ?? false
+  const requestedRegion =
+    collection.id === "us-capitols" ? (options.region ?? regionSelect.value) : "all"
+  const hasRegion = Array.from(regionSelect.options).some((option) => option.value === requestedRegion)
+  state.region = hasRegion ? requestedRegion : "all"
+  regionSelect.value = state.region
+  const matchingCards = collection.cards.filter(
+    (card) => state.region === "all" || card.front.region === state.region
+  )
+  state.orderedCards = [...matchingCards]
+  state.cards = [...matchingCards]
   const savedIndex = options.index ?? 0
   const savedHints = options.revealedHints ?? 0
   const savedFlip = options.isFlipped ?? false
@@ -138,6 +163,9 @@ async function setCollection(collectionId, options = {}) {
   state.index = resume ? Math.min(savedIndex, Math.max(0, state.cards.length - 1)) : 0
   state.revealedHints = resume ? savedHints : 0
   state.isFlipped = resume ? savedFlip : false
+  state.cityChoiceCorrect = false
+  state.cityChoiceFeedback = ""
+  state.currentFunFact = state.isFlipped ? randomFunFact(currentCard()) : null
   state.hasStarted = true
   collectionSelect.value = collection.id
 
@@ -155,6 +183,15 @@ function shuffleCurrentCards() {
 
 function currentCard() {
   return state.cards[state.index]
+}
+
+function randomFunFact(card) {
+  const funFacts = card?.back?.funFacts
+  if (!Array.isArray(funFacts) || funFacts.length === 0) {
+    return null
+  }
+
+  return funFacts[Math.floor(Math.random() * funFacts.length)]
 }
 
 function prefersReducedMotion() {
@@ -200,7 +237,32 @@ function renderHints(card) {
   for (const hint of visibleHints) {
     const li = document.createElement("li")
     li.className = "reveal-item"
-    li.innerHTML = hint
+    if (typeof hint === "object" && hint.type === "multiple-choice") {
+      const question = document.createElement("p")
+      question.textContent = hint.prompt
+      li.append(question)
+
+      const options = document.createElement("div")
+      options.className = "city-options"
+      hint.options.forEach((option, index) => {
+        const button = document.createElement("button")
+        button.className = "city-option"
+        button.type = "button"
+        button.dataset.cityChoice = option
+        button.textContent = `${String.fromCharCode(65 + index)}. ${option}`
+        button.disabled = state.cityChoiceCorrect
+        options.append(button)
+      })
+      li.append(options)
+
+      const feedback = document.createElement("p")
+      feedback.className = "choice-feedback"
+      feedback.setAttribute("role", "status")
+      feedback.textContent = state.cityChoiceFeedback
+      li.append(feedback)
+    } else {
+      li.innerHTML = hint
+    }
     hintList.append(li)
   }
 
@@ -212,14 +274,26 @@ function renderBack(card) {
   const imageHtml = card.back.imageUrl
     ? `<img src="${card.back.imageUrl}" alt="${escapeHtml(card.back.answer)}" loading="lazy" />`
     : ""
+  const profileHtml = card.back.profileHtml ? `<p>${card.back.profileHtml}</p>` : ""
+  const funFact = state.currentFunFact
+  const funFactHtml = funFact
+    ? `
+      <aside class="fun-fact">
+        <p class="fun-fact-label">A little-known fact</p>
+        <p>${escapeHtml(funFact.text)}</p>
+        <a href="${escapeHtml(funFact.sourceUrl)}" target="_blank" rel="noopener noreferrer">USDA ERS data</a>
+      </aside>
+    `
+    : ""
 
   backContent.innerHTML = `
     <section class="profile">
       ${imageHtml}
       <div>
         <h3>${card.back.answer}</h3>
-        <p>${card.back.profileHtml}</p>
+        ${profileHtml}
         <p><a href="${card.back.sourceUrl}" target="_blank" rel="noopener noreferrer">Source profile</a></p>
+        ${funFactHtml}
       </div>
     </section>
   `
@@ -271,6 +345,9 @@ async function animateCardSwap(direction, updateCardFn) {
   // If the answer side is showing, start flipping back while the card exits.
   if (state.isFlipped) {
     state.isFlipped = false
+    state.cityChoiceCorrect = false
+    state.cityChoiceFeedback = ""
+    state.currentFunFact = null
     flipCard.classList.remove("is-flipped")
   }
 
@@ -295,6 +372,9 @@ async function nextCard() {
     state.index = (state.index + 1) % state.cards.length
     state.revealedHints = 0
     state.isFlipped = false
+    state.cityChoiceCorrect = false
+    state.cityChoiceFeedback = ""
+    state.currentFunFact = null
     saveProgress()
     render()
   })
@@ -309,6 +389,9 @@ async function prevCard() {
     state.index = (state.index - 1 + state.cards.length) % state.cards.length
     state.revealedHints = 0
     state.isFlipped = false
+    state.cityChoiceCorrect = false
+    state.cityChoiceFeedback = ""
+    state.currentFunFact = null
     saveProgress()
     render()
   })
@@ -344,6 +427,8 @@ async function toggleFlip() {
 
   if (prefersReducedMotion()) {
     state.isFlipped = !state.isFlipped
+    state.currentFunFact = state.isFlipped ? randomFunFact(currentCard()) : null
+    renderBack(currentCard())
     saveProgress()
     flipCard.classList.toggle("is-flipped", state.isFlipped)
     return
@@ -353,6 +438,8 @@ async function toggleFlip() {
   const flipClass = state.isFlipped ? "is-flip-animating-back" : "is-flip-animating"
   flipCard.classList.add(flipClass)
   state.isFlipped = !state.isFlipped
+  state.currentFunFact = state.isFlipped ? randomFunFact(currentCard()) : null
+  renderBack(currentCard())
   saveProgress()
   flipCard.classList.toggle("is-flipped", state.isFlipped)
 
@@ -363,6 +450,8 @@ async function toggleFlip() {
 
 function resetHints() {
   state.revealedHints = 0
+  state.cityChoiceCorrect = false
+  state.cityChoiceFeedback = ""
   saveProgress()
   renderHints(currentCard())
 }
@@ -370,10 +459,46 @@ function resetHints() {
 collectionSelect.addEventListener("change", async (event) => {
   if (!state.hasStarted) {
     state.collectionId = event.target.value
+    updateRegionFilterVisibility(state.collectionId)
     return
   }
 
   await setCollection(event.target.value)
+})
+
+regionSelect.addEventListener("change", () => {
+  if (state.activeCollection?.id !== "us-capitols") {
+    return
+  }
+
+  state.region = regionSelect.value
+  state.orderedCards = state.activeCollection.cards.filter(
+    (card) => state.region === "all" || card.front.region === state.region
+  )
+  state.cards = [...state.orderedCards]
+  if (shuffleToggle.checked) {
+    shuffleCurrentCards()
+  }
+  state.index = 0
+  state.revealedHints = 0
+  state.isFlipped = false
+  state.cityChoiceCorrect = false
+  state.cityChoiceFeedback = ""
+  state.currentFunFact = null
+  saveProgress()
+  render()
+})
+
+hintList.addEventListener("click", (event) => {
+  const choiceButton = event.target.closest("[data-city-choice]")
+  const card = currentCard()
+  if (!choiceButton || !card || state.cityChoiceCorrect) {
+    return
+  }
+
+  state.cityChoiceCorrect = choiceButton.dataset.cityChoice === card.back.answer
+  state.cityChoiceFeedback = state.cityChoiceCorrect ? "Correct!" : "Not quite. Try another city."
+  renderHints(card)
 })
 
 shuffleToggle.addEventListener("change", (event) => {
@@ -391,6 +516,9 @@ shuffleToggle.addEventListener("change", (event) => {
   state.index = 0
   state.revealedHints = 0
   state.isFlipped = false
+  state.cityChoiceCorrect = false
+  state.cityChoiceFeedback = ""
+  state.currentFunFact = null
   saveProgress()
   render()
 })
@@ -407,6 +535,7 @@ resumeBtn.addEventListener("click", async () => {
 
   await setCollection(saved.collectionId, {
     resume: true,
+    region: saved.region,
     index: saved.index,
     revealedHints: saved.revealedHints,
     isFlipped: saved.isFlipped,
@@ -509,6 +638,7 @@ async function init() {
   state.collectionId = state.collectionCatalog[0].id
   createCollectionOptions()
   collectionSelect.value = state.collectionId
+  updateRegionFilterVisibility(state.collectionId)
   hydrateResumeButton(getSavedProgress())
 }
 
